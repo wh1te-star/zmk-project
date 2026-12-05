@@ -1,0 +1,28 @@
+if SHIELD_MATRIX_TEST_DONGLE
+
+# Name shown on the PC (max 16 characters)
+config ZMK_KEYBOARD_NAME
+    default "Matrix Test"
+
+config ZMK_SPLIT_ROLE_CENTRAL
+    default y
+
+# Only one half in this test
+config ZMK_SPLIT_BLE_CENTRAL_PERIPHERALS
+    default 1
+
+# Peripherals (1) + BT host profiles (5)
+config BT_MAX_CONN
+    default 6
+
+config BT_MAX_PAIRED
+    default 6
+
+endif
+
+if SHIELD_MATRIX_TEST_DONGLE || SHIELD_MATRIX_TEST_HALF
+
+config ZMK_SPLIT
+    default y
+
+endif

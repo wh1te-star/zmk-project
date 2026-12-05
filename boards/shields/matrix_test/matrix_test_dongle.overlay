@@ -1,0 +1,22 @@
+/*
+ * ドングル（central、Plus）: キーなし。PC には USB でつなぐ。
+ * 片手から届いたキーを、キーマップ（1〜9）に従って PC に送る。
+ * キーマップと matrix transform はドングル側にあるので、
+ * 片手のキー配置を変えたときはドングルも書き直す必要がある。
+ */
+
+#include "matrix_test.dtsi"
+
+/ {
+    chosen {
+        zmk,kscan = &mock_kscan;
+    };
+
+    // キーがないことを表す空のキースキャン
+    mock_kscan: mock_kscan_0 {
+        compatible = "zmk,kscan-mock";
+        columns = <0>;
+        rows = <0>;
+        events = <0>;
+    };
+};

@@ -19,15 +19,12 @@
 #
 ---
 include:
-  # One-switch test (switch between D0 and GND, sends "a").
-  # Step 1 - standalone: the switch board talks to the PC directly (USB or BLE).
+  # 3x3 matrix practice (cols D0-D2, rows D3-D5, col2row diodes), types 1-9.
+  # A Plus as the dongle (USB to PC) + the non-Plus breadboard board as a half.
   - board: xiao_ble//zmk
-    shield: one_key
-  # Step 2 - split: a Plus as the dongle (USB to PC) + the switch board as a half.
+    shield: matrix_test_dongle
   - board: xiao_ble//zmk
-    shield: one_key_dongle
-  - board: xiao_ble//zmk
-    shield: one_key_half
+    shield: matrix_test_half
   # Clears pairing info. Flash this before changing a board's role.
   - board: xiao_ble//zmk
     shield: settings_reset

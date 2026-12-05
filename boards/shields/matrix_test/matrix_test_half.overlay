@@ -1,0 +1,42 @@
+/*
+ * 片手（peripheral、無印 XIAO）: 3x3 マトリクス（スイッチ 9 個 + ダイオード 9 本）。
+ *
+ * 配線（diode-direction = "col2row"）:
+ *   列 0 = D0、列 1 = D1、列 2 = D2   … ZMK が 1 列ずつ High にする（出力）
+ *   行 0 = D3、行 1 = D4、行 2 = D5   … どの行に電気が来たかを読む（入力）
+ *
+ *   各キー: 列の線 ── スイッチ ── ダイオード ──▶|── 行の線
+ *                                          （黒い帯 = カソードが行の線の側）
+ */
+
+#include <dt-bindings/gpio/gpio.h>
+#include "matrix_test.dtsi"
+
+/ {
+    chosen {
+        zmk,kscan = &kscan0;
+    };
+
+    kscan0: kscan_0 {
+        compatible = "zmk,kscan-gpio-matrix";
+        diode-direction = "col2row";
+        wakeup-source;
+
+        row-gpios
+            = <&xiao_d 3 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>   // 行 0
+            , <&xiao_d 4 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>   // 行 1
+            , <&xiao_d 5 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>   // 行 2
+            ;
+        col-gpios
+            = <&xiao_d 0 GPIO_ACTIVE_HIGH>                      // 列 0
+            , <&xiao_d 1 GPIO_ACTIVE_HIGH>                      // 列 1
+            , <&xiao_d 2 GPIO_ACTIVE_HIGH>                      // 列 2
+            ;
+    };
+};
+
+// D4 / D5 はボードの初期設定で I2C 用に予約されている。
+// I2C は使わないので無効にして、普通のピンとして使えるようにする。
+&xiao_i2c {
+    status = "disabled";
+};

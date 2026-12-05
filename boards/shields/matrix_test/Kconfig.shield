@@ -1,0 +1,8 @@
+# No whitespace after the comma or in the shield name!
+
+# 3x3 matrix practice: dongle (no keys, USB to PC) + one half with 9 switches
+config SHIELD_MATRIX_TEST_DONGLE
+    def_bool $(shields_list_contains,matrix_test_dongle)
+
+config SHIELD_MATRIX_TEST_HALF
+    def_bool $(shields_list_contains,matrix_test_half)
