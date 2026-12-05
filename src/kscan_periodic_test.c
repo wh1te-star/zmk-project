@@ -1,9 +1,13 @@
 /*
  * テスト用の仮想キースキャンドライバー。
  *
- * 本物のスイッチの代わりに、ホスト（USB または BLE）に接続している間だけ、
+ * 本物のスイッチの代わりに、接続している間だけ、
  * period-ms ごとに (row 0, column 0) のキーを press-ms だけ押して離す。
  * どのキーが送られるかはキーマップ側（&kp A など）で決まる。
+ *
+ * 「接続している」の意味は役割によって変わる:
+ *   - 単体キーボード / split の central: PC（USB または BLE）とつながっている
+ *   - split の peripheral: central（ドングルなど）と BLE でつながっている
  */
 
 #define DT_DRV_COMPAT zmk_kscan_periodic_test
@@ -13,7 +17,14 @@
 #include <zephyr/kernel.h>
 #include <zephyr/logging/log.h>
 
+#if IS_ENABLED(CONFIG_ZMK_SPLIT) && !IS_ENABLED(CONFIG_ZMK_SPLIT_ROLE_CENTRAL)
+// peripheral には PC との接続（endpoint）がないので、central との接続を見る
+#include <zmk/split/bluetooth/peripheral.h>
+static bool is_connected(void) { return zmk_split_bt_peripheral_is_connected(); }
+#else
 #include <zmk/endpoints.h>
+static bool is_connected(void) { return zmk_endpoint_is_connected(); }
+#endif
 
 LOG_MODULE_DECLARE(zmk, CONFIG_ZMK_LOG_LEVEL);
 
@@ -43,7 +54,7 @@ static void kscan_periodic_test_work_handler(struct k_work *work) {
         return;
     }
 
-    if (zmk_endpoint_is_connected()) {
+    if (is_connected()) {
         // 接続中: キーを押し、press-ms 後に離す
         LOG_DBG("periodic test key: press");
         data->callback(data->dev, 0, 0, true);

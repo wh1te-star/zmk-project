@@ -1,0 +1,17 @@
+/*
+ * 左手（peripheral）: ドングルとつながっている間、5 秒ごとにキー (列 0) を押す。
+ */
+
+#include "conn_test.dtsi"
+
+/ {
+    chosen {
+        zmk,kscan = &periodic_kscan;
+    };
+
+    periodic_kscan: periodic_kscan {
+        compatible = "zmk,kscan-periodic-test";
+        period-ms = <5000>;
+        press-ms = <50>;
+    };
+};

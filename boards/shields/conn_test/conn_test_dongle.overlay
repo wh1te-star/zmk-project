@@ -1,0 +1,20 @@
+/*
+ * ドングル（central）: キーなし。PC には USB でつなぐ。
+ * 左右から届いたキーを、キーマップに従って PC に送る。
+ */
+
+#include "conn_test.dtsi"
+
+/ {
+    chosen {
+        zmk,kscan = &mock_kscan;
+    };
+
+    // キーがないことを表す空のキースキャン
+    mock_kscan: mock_kscan_0 {
+        compatible = "zmk,kscan-mock";
+        columns = <0>;
+        rows = <0>;
+        events = <0>;
+    };
+};

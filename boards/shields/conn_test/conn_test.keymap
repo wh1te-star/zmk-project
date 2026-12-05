@@ -1,0 +1,14 @@
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/keys.h>
+
+/ {
+    keymap {
+        compatible = "zmk,keymap";
+
+        default_layer {
+            display-name = "Base";
+            // 左手のキー → L、右手のキー → R
+            bindings = <&kp L &kp R>;
+        };
+    };
+};

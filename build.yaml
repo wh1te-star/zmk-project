@@ -19,6 +19,15 @@
 #
 ---
 include:
-  # Test firmware: sends "a" every 5 seconds while connected (no switches)
+  # Connection test (no switches):
+  # dongle (XIAO nRF52840, USB to PC) + left/right (XIAO nRF52840 Plus).
+  # Left types "l" and right types "r" every 5 seconds while connected to the dongle.
   - board: xiao_ble//zmk
-    shield: a_sender
+    shield: conn_test_dongle
+  - board: xiao_ble//zmk
+    shield: conn_test_left
+  - board: xiao_ble//zmk
+    shield: conn_test_right
+  # Clears pairing info. Flash this on all three boards before the test firmware.
+  - board: xiao_ble//zmk
+    shield: settings_reset

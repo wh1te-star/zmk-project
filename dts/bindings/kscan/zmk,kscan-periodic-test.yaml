@@ -1,7 +1,8 @@
 description: |
-  Test-only virtual key scanner. While a host is connected (USB or BLE),
-  it presses the key at row 0, column 0 every period-ms and releases it
-  after press-ms. Which key is sent is decided by the keymap.
+  Test-only virtual key scanner. While connected, it presses the key at
+  row 0, column 0 every period-ms and releases it after press-ms.
+  "Connected" means a host (USB or BLE) on a central/unibody, and the
+  central on a split peripheral. Which key is sent is decided by the keymap.
 
 compatible: "zmk,kscan-periodic-test"
 

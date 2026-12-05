@@ -1,0 +1,30 @@
+# Connection test: dongle (central, USB to the PC) + left/right peripherals.
+
+if SHIELD_CONN_TEST_DONGLE
+
+# Name shown on the PC (max 16 characters)
+config ZMK_KEYBOARD_NAME
+    default "Conn Test"
+
+config ZMK_SPLIT_ROLE_CENTRAL
+    default y
+
+# Left and right halves
+config ZMK_SPLIT_BLE_CENTRAL_PERIPHERALS
+    default 2
+
+# Peripherals (2) + BT host profiles (5)
+config BT_MAX_CONN
+    default 7
+
+config BT_MAX_PAIRED
+    default 7
+
+endif
+
+if SHIELD_CONN_TEST_DONGLE || SHIELD_CONN_TEST_LEFT || SHIELD_CONN_TEST_RIGHT
+
+config ZMK_SPLIT
+    default y
+
+endif
