@@ -1,0 +1,17 @@
+description: |
+  Test-only virtual key scanner. While a host is connected (USB or BLE),
+  it presses the key at row 0, column 0 every period-ms and releases it
+  after press-ms. Which key is sent is decided by the keymap.
+
+compatible: "zmk,kscan-periodic-test"
+
+properties:
+  period-ms:
+    type: int
+    default: 5000
+    description: Interval between key presses, in milliseconds.
+
+  press-ms:
+    type: int
+    default: 50
+    description: How long the key is held down, in milliseconds. Must be shorter than period-ms.

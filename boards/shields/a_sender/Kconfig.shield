@@ -1,0 +1,3 @@
+# No whitespace after the comma or in the shield name!
+config SHIELD_A_SENDER
+    def_bool $(shields_list_contains,a_sender)

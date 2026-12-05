@@ -1,3 +1,11 @@
+name: zmk-project
 build:
+  # Root CMakeLists.txt: builds this repo's own C code (src/)
+  cmake: .
+  # Root Kconfig: options for this repo's own C code
+  kconfig: Kconfig
   settings:
+    # boards/ : custom shields
     board_root: .
+    # dts/ : devicetree bindings for this repo's own drivers
+    dts_root: .

@@ -1,0 +1,7 @@
+if SHIELD_A_SENDER
+
+# Name shown in the PC's Bluetooth device list (max 16 characters)
+config ZMK_KEYBOARD_NAME
+    default "XIAO A Test"
+
+endif

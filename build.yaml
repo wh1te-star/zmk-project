@@ -18,3 +18,7 @@
 #     artifact-name: corne_left_with_studio
 #
 ---
+include:
+  # Test firmware: sends "a" every 5 seconds while connected (no switches)
+  - board: xiao_ble//zmk
+    shield: a_sender
