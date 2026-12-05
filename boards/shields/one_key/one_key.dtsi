@@ -1,0 +1,19 @@
+/*
+ * 1 キーテストの共通定義（単体・ドングル・片手のすべてで読み込む）。
+ * キーは 1 つだけ（1 行 × 1 列）。
+ */
+
+#include <dt-bindings/zmk/matrix_transform.h>
+
+/ {
+    chosen {
+        zmk,matrix-transform = &default_transform;
+    };
+
+    default_transform: matrix_transform {
+        compatible = "zmk,matrix-transform";
+        rows = <1>;
+        columns = <1>;
+        map = <RC(0,0)>;
+    };
+};

@@ -19,15 +19,15 @@
 #
 ---
 include:
-  # Connection test (no switches):
-  # dongle (XIAO nRF52840, USB to PC) + left/right (XIAO nRF52840 Plus).
-  # Left types "l" and right types "r" every 5 seconds while connected to the dongle.
+  # One-switch test (switch between D0 and GND, sends "a").
+  # Step 1 - standalone: the switch board talks to the PC directly (USB or BLE).
   - board: xiao_ble//zmk
-    shield: conn_test_dongle
+    shield: one_key
+  # Step 2 - split: a Plus as the dongle (USB to PC) + the switch board as a half.
   - board: xiao_ble//zmk
-    shield: conn_test_left
+    shield: one_key_dongle
   - board: xiao_ble//zmk
-    shield: conn_test_right
-  # Clears pairing info. Flash this on all three boards before the test firmware.
+    shield: one_key_half
+  # Clears pairing info. Flash this before changing a board's role.
   - board: xiao_ble//zmk
     shield: settings_reset

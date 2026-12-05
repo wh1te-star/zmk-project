@@ -1,0 +1,12 @@
+# No whitespace after the comma or in the shield name!
+
+# Standalone: the switch board talks to the PC directly (USB or BLE)
+config SHIELD_ONE_KEY
+    def_bool $(shields_list_contains,one_key)
+
+# Split test: dongle (no keys, USB to PC) + one half with the switch
+config SHIELD_ONE_KEY_DONGLE
+    def_bool $(shields_list_contains,one_key_dongle)
+
+config SHIELD_ONE_KEY_HALF
+    def_bool $(shields_list_contains,one_key_half)

@@ -1,0 +1,21 @@
+/*
+ * スイッチの配線: 片方を D0、もう片方を GND につなぐ。
+ *
+ * D0 は XIAO 内部でプルアップされ、普段は High。
+ * スイッチを押すと GND とつながって Low になる → 「押された」と判定する。
+ * スイッチ 1 つにピン 1 本の直接配線なので、ダイオードは不要。
+ */
+
+#include <dt-bindings/gpio/gpio.h>
+
+/ {
+    chosen {
+        zmk,kscan = &kscan0;
+    };
+
+    kscan0: kscan_0 {
+        compatible = "zmk,kscan-gpio-direct";
+        wakeup-source;
+        input-gpios = <&xiao_d 0 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+    };
+};

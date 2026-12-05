@@ -1,0 +1,7 @@
+/*
+ * 片手（peripheral、無印 XIAO）: スイッチ 1 つ。
+ * 押したキーは Bluetooth でドングルに送られ、ドングルが PC に送る。
+ */
+
+#include "one_key.dtsi"
+#include "one_key_switch.dtsi"
